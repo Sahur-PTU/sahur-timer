@@ -15,7 +15,7 @@ init()
 
 remain_time = ['00:00:00', '000']
 
-data = { 'dateTime' : "0000-00-00 00:00:00", 
+data = { 'dateTime' : "2029-01-01 00:00:00", 
          'mode' : 1 }
 
 if platform == 'win32': clearOutput = "cls"
@@ -42,7 +42,7 @@ def output_mode():
 def read():
   global data
   try: 
-      with open('data/time.json', 'r') as file:
+      with open('time.json', 'r') as file:
         new_data = json.load(file)
         data.clear(); data.update(new_data)
   except FileNotFoundError: 
@@ -50,7 +50,7 @@ def read():
       create_data_file = write()
 
 def write():
-  with open('data/time.json', 'w') as file:
+  with open('time.json', 'w') as file:
       json.dump(data, file, ensure_ascii=False, indent=4)
       print("данные сохранены!")
   print(data); sleep(1)
@@ -186,7 +186,8 @@ if __name__ == '__main__':
   while True: # общий алгоритм
     check_data = read()
     a = menu()
-    if a == '1':
+    if a == 0: break
+    elif a == '1':
       a = check()
       if a == True:
         continue
